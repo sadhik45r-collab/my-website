@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --pink:#ffb1ce;
+  --gold:#eac28e;
+  --bg:#09070c;
+}
+
+body{
+  background:var(--bg);
+  color:white;
+  font-family:Poppins,sans-serif;
+  overflow:hidden;
+}
+
+#stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+
+.scene{
+  position:relative;
+  width:100%;
+  height:100svh;
+  min-height:600px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at center,#301525 0%,#140b16 45%,#09070c 100%);
+}
+
+.intro{
+  position:absolute;
+  z-index:4;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  background:radial-gradient(circle,#35172a,#09070c 75%);
+  transition:opacity 1.2s,visibility 1.2s;
+}
+
+.intro.hide{
+  opacity:0;
+  visibility:hidden;
+}
+
+.eyebrow{
+  font-size:10px;
+  letter-spacing:6px;
+  color:var(--gold);
+  text-transform:uppercase;
+}
+
+.intro h1{
+  font:clamp(65px,12vw,110px) "Great Vibes",cursive;
+  color:var(--pink);
+  margin:25px 0;
+  text-shadow:0 0 35px #ff75ad66;
+  animation:titleGlow 3s infinite alternate;
+}
+
+.intro p{
+  max-width:380px;
+  color:#d7bdca;
+  font:italic 18px "Cormorant Garamond",serif;
+  line-height:1.8;
+}
+
+button{
+  cursor:pointer;
+  border:1px solid #d98ba9;
+  background:linear-gradient(120deg,#61243f,#291426);
+  color:#fff;
+  padding:15px 30px;
+  border-radius:50px;
+  letter-spacing:2px;
+  font-size:11px;
+  margin-top:35px;
+  box-shadow:0 0 30px #ff78a833;
+  transition:.4s;
+}
+
+button:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 40px #ff78a899;
+}
+
+#experience{
+  display:none;
+  width:100%;
+  height:100svh;
+  min-height:600px;
+  position:relative;
+}
+
+#experience.active{display:block}
+
+.progress{
+  position:absolute;
+  top:25px;
+  left:8%;
+  width:84%;
+  height:2px;
+  background:#ffffff20;
+  z-index:8;
+}
+
+.progress span{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--pink);
+  box-shadow:0 0 10px var(--pink);
+  transition:width .7s;
+}
+
+.counter{
+  position:absolute;
+  top:40px;
+  right:8%;
+  z-index:8;
+  font-size:10px;
+  letter-spacing:3px;
+  color:#eac8d5;
+}
+
+.photo-scene{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:75px 20px 90px;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 1.4s ease,visibility 1.4s;
+}
+
+.photo-scene.active{
+  opacity:1;
+  visibility:visible;
+}
+
+.photo-frame{
+  position:relative;
+  width:min(76vw,340px);
+  height:min(56vh,480px);
+  min-height:270px;
+  padding:8px;
+  border:1px solid #dba1b5;
+  border-radius:180px 180px 25px 25px;
+  background:linear-gradient(140deg,#f5d3a5,#653047,#e8a7c2);
+  box-shadow:0 0 25px #f18cb333,0 0 90px #d64d8644;
+  animation:frameFloat 5s ease-in-out infinite;
+}
+
+.photo-frame::before{
+  content:"";
+  position:absolute;
+  inset:-10px;
+  border:1px solid #ffffff30;
+  border-radius:190px 190px 32px 32px;
+  pointer-events:none;
+}
+
+.photo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:175px 175px 19px 19px;
+  opacity:0;
+  transform:scale(1.16);
+  transition:opacity 1.2s,transform 7s ease;
+}
+
+.photo-scene.active .photo-frame img{
+  opacity:1;
+  transform:scale(1);
+}
+
+.photo-scene:nth-child(even) .photo-frame{
+  border-radius:25px 180px 25px 180px;
+}
+
+.photo-scene:nth-child(even) .photo-frame img{
+  border-radius:19px 175px 19px 175px;
+}
+
+.caption{
+  margin-top:32px;
+  max-width:420px;
+  animation:captionIn 1.5s .5s both;
+}
+
+.caption .number{
+  font-size:10px;
+  color:var(--gold);
+  letter-spacing:5px;
+}
+
+.caption h2{
+  font:clamp(36px,8vw,55px) "Great Vibes",cursive;
+  color:var(--pink);
+  margin:8px 0;
+}
+
+.caption p{
+  font:italic 19px "Cormorant Garamond",serif;
+  color:#e7cbd7;
+  line-height:1.6;
+}
+
+.next{
+  position:absolute;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  margin:0;
+  z-index:10;
+  white-space:nowrap;
+}
+
+.hearts{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:3;
+}
+
+.petal{
+  position:absolute;
+  bottom:-30px;
+  color:#ff9ebf;
+  animation:rise linear forwards;
+  opacity:0;
+}
+
+.final{
+  position:absolute;
+  inset:0;
+  z-index:6;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:25px;
+  text-align:center;
+  background:radial-gradient(circle,#39162c,#09070c 75%);
+  opacity:0;
+  visibility:hidden;
+  transition:1.5s;
+}
+
+.final.active{
+  opacity:1;
+  visibility:visible;
+}
+
+.final h2{
+  font:clamp(55px,11vw,90px) "Great Vibes",cursive;
+  color:var(--pink);
+  margin-bottom:15px;
+}
+
+.envelope{
+  width:160px;
+  height:110px;
+  position:relative;
+  background:#b85d80;
+  margin:35px 0;
+  border-radius:5px;
+  cursor:pointer;
+  box-shadow:0 0 45px #ff76ad66;
+  transition:.5s;
+}
+
+.envelope:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  border-left:80px solid transparent;
+  border-right:80px solid transparent;
+  border-top:65px solid #f0a5bd;
+  transform-origin:top;
+  transition:transform .8s;
+  z-index:3;
+}
+
+.envelope.open:before{
+  transform:rotateX(180deg);
+}
+
+.envelope:after{
+  content:"♥";
+  position:absolute;
+  color:white;
+  font-size:30px;
+  top:42px;
+  left:65px;
+  z-index:4;
+}
+
+.letter{
+  max-width:480px;
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  transition:1.5s;
+  color:#f5dce6;
+  font:italic 20px "Cormorant Garamond",serif;
+  line-height:1.9;
+}
+
+.letter.show{
+  max-height:400px;
+  opacity:1;
+  margin-top:15px;
+}
+
+.signature{
+  color:var(--pink);
+  font:35px "Great Vibes",cursive;
+  margin-top:20px;
+}
+
+@keyframes titleGlow{
+  from{text-shadow:0 0 10px #ff75ad33}
+  to{text-shadow:0 0 45px #ff75adae}
+}
+
+@keyframes frameFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+@keyframes captionIn{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes rise{
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  15%{opacity:.8}
+  100%{transform:translateY(-110vh) rotate(500deg);opacity:0}
+}
+
+@media(max-width:500px){
+  .photo-frame{
+    width:min(82vw,320px);
+    height:min(48vh,410px);
+  }
+  .caption{margin-top:25px}
+  .caption p{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- OPENING -->
+<div class="intro" id="intro">
+  <div class="eyebrow">A little surprise for someone special</div>
+  <h1>Just For You</h1>
+  <p>
+    I wanted to create something beautiful...
+    something that could bring a little smile to your face.
+  </p>
+  <button onclick="startShow()">OPEN YOUR LITTLE WORLD ♥</button>
+</div>
+
+<!-- PHOTO EXPERIENCE -->
+<main id="experience">
+
+  <div class="progress"><span id="bar"></span></div>
+  <div class="counter" id="counter">01 / 04</div>
+
+  <section class="photo-scene active">
+    <div class="photo-frame">
+      <img src="60915.jpg" alt="Yellow floral dress photo">
+    </div>
+    <div class="caption">
+      <div class="number">CHAPTER ONE</div>
+      <h2>A little sunshine</h2>
+      <p>Some smiles make even an ordinary day feel magical.</p>
+    </div>
+  </section>
+
+  <section class="photo-scene">
+    <div class="photo-frame">
+      <img src="61158.jpg" alt="Doraemon plushie photo">
+    </div>
+    <div class="caption">
+      <div class="number">CHAPTER TWO</div>
+      <h2>Pure happiness</h2>
+      <p>There's something lovely about the little things that make you happy.</p>
+    </div>
+  </section>
+
+  <section class="photo-scene">
+    <div class="photo-frame">
+      <img src="61159.jpg" alt="Black outfit photo">
+    </div>
+    <div class="caption">
+      <div class="number">CHAPTER THREE</div>
+      <h2>Simply beautiful</h2>
+      <p>No filters, no perfection. Just a moment worth remembering.</p>
+    </div>
+  </section>
+
+  <section class="photo-scene">
+    <div class="photo-frame">
+      <img src="61156.jpg" alt="Pink outfit photo">
+    </div>
+    <div class="caption">
+      <div class="number">CHAPTER FOUR</div>
+      <h2>A precious moment</h2>
+      <p>Some pictures have a way of making you smile every time you see them.</p>
+    </div>
+  </section>
+
+  <button class="next" id="next" onclick="nextScene()">
+    NEXT MOMENT ✨
+  </button>
+
+</main>
+
+<!-- FINAL SURPRISE -->
+<section class="final" id="final">
+  <div class="eyebrow">A little message from my heart</div>
+  <h2>One last surprise...</h2>
+
+  <p style="color:#dcbacb;font-size:13px">
+    There's a letter waiting for you.
+  </p>
+
+  <div class="envelope" id="envelope" onclick="openLetter()"></div>
+
+  <div class="letter" id="letter">
+    I don't know whether I can put every thought into words,
+    but I hope this little surprise makes you smile.
+
+    <br><br>
+
+    You deserve beautiful days, genuine happiness,
+    and countless reasons to smile.
+
+    <br><br>
+
+    Never stop being yourself.
+    That's already something wonderful.
+
+    <div class="signature">Keep smiling ❤️</div>
+  </div>
+
+  <button onclick="location.reload()">EXPERIENCE AGAIN ↻</button>
+</section>
+
+<script>
+let current=0;
+const scenes=document.querySelectorAll('.photo-scene');
+const next=document.getElementById('next');
+const bar=document.getElementById('bar');
+const counter=document.getElementById('counter');
+
+function startShow(){
+  document.getElementById('intro').classList.add('hide');
+  document.getElementById('experience').classList.add('active');
+  document.body.style.overflow='hidden';
+  petals();
+}
+
+function nextScene(){
+  scenes[current].classList.remove('active');
+  current++;
+
+  if(current>=scenes.length){
+    document.getElementById('experience').classList.remove('active');
+    document.getElementById('final').classList.add('active');
+    next.style.display='none';
+    return;
+  }
+
+  scenes[current].classList.add('active');
+
+  counter.textContent=
+    String(current+1).padStart(2,'0')+' / 04';
+
+  bar.style.width=((current+1)/4*100)+'%';
+
+  if(current===3){
+    next.textContent='OPEN YOUR FINAL SURPRISE ❤️';
+  }
+
+  petals();
+}
+
+function openLetter(){
+  document.getElementById('envelope').classList.add('open');
+  document.getElementById('letter').classList.add('show');
+
+  for(let i=0;i<35;i++){
+    setTimeout(createPetal,i*80);
+  }
+}
+
+// Floating rose petals and hearts
+function createPetal(){
+  const p=document.createElement('span');
+  p.className='petal';
+  p.textContent=['♥','♡','✿','✦'][Math.floor(Math.random()*4)];
+  p.style.left=Math.random()*100+'%';
+  p.style.fontSize=(12+Math.random()*22)+'px';
+  p.style.animationDuration=(5+Math.random()*6)+'s';
+  document.getElementById('hearts').appendChild(p);
+  setTimeout(()=>p.remove(),12000);
+}
+
+function petals(){
+  for(let i=0;i<18;i++){
+    setTimeout(createPetal,i*150);
+  }
+}
+setInterval(createPetal,900);
+
+// Twinkling background
+const canvas=document.getElementById('stars');
+const ctx=canvas.getContext('2d');
+let dots=[];
+
+function resize(){
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+  dots=Array.from({length:90},()=>({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.8,
+    a:Math.random()
+  }));
+}
+window.addEventListener('resize',resize);
+resize();
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  dots.forEach(d=>{
+    d.a+=.012;
+    ctx.beginPath();
+    ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,195,220,${.25+.5*Math.abs(Math.sin(d.a))})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+  </html>
+  
